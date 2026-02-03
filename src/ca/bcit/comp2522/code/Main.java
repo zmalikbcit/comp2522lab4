@@ -4,7 +4,7 @@ package ca.bcit.comp2522.code;
  * Main test driver for the bookstore system.
  * Creates and tests books, biographies, and autobiographies.
  *
- * @author Ziad Malik
+ * @author Your Name
  * @version 1.0
  */
 public class Main
@@ -189,25 +189,50 @@ public class Main
         final Autobiography auto5;
 
         // Create books
-        book1 = createBook1();
-        book2 = createBook2();
-        book3 = createBook3();
-        book4 = createBook4();
-        book5 = createBook5();
+        book1 = createBook(BOOK1_TITLE, BOOK1_YEAR, BOOK1_AUTHOR_FIRST, BOOK1_AUTHOR_LAST,
+                BOOK1_AUTHOR_BIRTH_YEAR, BOOK1_AUTHOR_BIRTH_MONTH, BOOK1_AUTHOR_BIRTH_DAY,
+                BOOK1_AUTHOR_DEATH_YEAR, BOOK1_AUTHOR_DEATH_MONTH, BOOK1_AUTHOR_DEATH_DAY, FICTION_GENRE);
+        book2 = createBook(BOOK2_TITLE, BOOK2_YEAR, BOOK2_AUTHOR_FIRST, BOOK2_AUTHOR_LAST,
+                BOOK2_AUTHOR_BIRTH_YEAR, BOOK2_AUTHOR_BIRTH_MONTH, BOOK2_AUTHOR_BIRTH_DAY,
+                BOOK2_AUTHOR_DEATH_YEAR, BOOK2_AUTHOR_DEATH_MONTH, BOOK2_AUTHOR_DEATH_DAY, FICTION_GENRE);
+        book3 = createBook(BOOK3_TITLE, BOOK3_YEAR, BOOK3_AUTHOR_FIRST, BOOK3_AUTHOR_LAST,
+                BOOK3_AUTHOR_BIRTH_YEAR, BOOK3_AUTHOR_BIRTH_MONTH, BOOK3_AUTHOR_BIRTH_DAY,
+                BOOK3_AUTHOR_DEATH_YEAR, BOOK3_AUTHOR_DEATH_MONTH, BOOK3_AUTHOR_DEATH_DAY, FICTION_GENRE);
+        book4 = createBook(BOOK4_TITLE, BOOK4_YEAR, BOOK4_AUTHOR_FIRST, BOOK4_AUTHOR_LAST,
+                BOOK4_AUTHOR_BIRTH_YEAR, BOOK4_AUTHOR_BIRTH_MONTH, BOOK4_AUTHOR_BIRTH_DAY,
+                BOOK4_AUTHOR_DEATH_YEAR, BOOK4_AUTHOR_DEATH_MONTH, BOOK4_AUTHOR_DEATH_DAY, FICTION_GENRE);
+        book5 = createBook(BOOK5_TITLE, BOOK5_YEAR, BOOK5_AUTHOR_FIRST, BOOK5_AUTHOR_LAST,
+                BOOK5_AUTHOR_BIRTH_YEAR, BOOK5_AUTHOR_BIRTH_MONTH, BOOK5_AUTHOR_BIRTH_DAY,
+                BOOK5_AUTHOR_DEATH_YEAR, BOOK5_AUTHOR_DEATH_MONTH, BOOK5_AUTHOR_DEATH_DAY, FICTION_GENRE);
 
         // Create biographies
-        bio1 = createBio1();
-        bio2 = createBio2();
-        bio3 = createBio3();
-        bio4 = createBio4();
-        bio5 = createBio5();
+        bio1 = createBiography(BIO1_TITLE, BIO1_YEAR, BIO1_AUTHOR_FIRST, BIO1_AUTHOR_LAST,
+                BIO1_SUBJECT_FIRST, BIO1_SUBJECT_LAST);
+        bio2 = createBiography(BIO2_TITLE, BIO2_YEAR, BIO2_AUTHOR_FIRST, BIO2_AUTHOR_LAST,
+                BIO2_SUBJECT_FIRST, BIO2_SUBJECT_LAST);
+        bio3 = createBiography(BIO3_TITLE, BIO3_YEAR, BIO3_AUTHOR_FIRST, BIO3_AUTHOR_LAST,
+                BIO3_SUBJECT_FIRST, BIO3_SUBJECT_LAST);
+        bio4 = createBiography(BIO4_TITLE, BIO4_YEAR, BIO4_AUTHOR_FIRST, BIO4_AUTHOR_LAST,
+                BIO4_SUBJECT_FIRST, BIO4_SUBJECT_LAST);
+        bio5 = createBiography(BIO5_TITLE, BIO5_YEAR, BIO2_AUTHOR_FIRST, BIO2_AUTHOR_LAST,
+                BIO5_SUBJECT_FIRST, BIO5_SUBJECT_LAST);
 
         // Create autobiographies
-        auto1 = createAuto1();
-        auto2 = createAuto2();
-        auto3 = createAuto3();
-        auto4 = createAuto4();
-        auto5 = createAuto5();
+        auto1 = createAutobiography(AUTO1_TITLE, AUTO1_YEAR, AUTO1_AUTHOR_FIRST, AUTO1_AUTHOR_LAST,
+                AUTO1_AUTHOR_BIRTH_YEAR, AUTO1_AUTHOR_BIRTH_MONTH, AUTO1_AUTHOR_BIRTH_DAY,
+                AUTO1_AUTHOR_DEATH_YEAR, AUTO1_AUTHOR_DEATH_MONTH, AUTO1_AUTHOR_DEATH_DAY);
+        auto2 = createAutobiography(AUTO2_TITLE, AUTO2_YEAR, AUTO2_AUTHOR_FIRST, AUTO2_AUTHOR_LAST,
+                AUTO2_AUTHOR_BIRTH_YEAR, AUTO2_AUTHOR_BIRTH_MONTH, AUTO2_AUTHOR_BIRTH_DAY,
+                AUTO2_AUTHOR_DEATH_YEAR, AUTO2_AUTHOR_DEATH_MONTH, AUTO2_AUTHOR_DEATH_DAY);
+        auto3 = createAutobiography(AUTO3_TITLE, AUTO3_YEAR, AUTO3_AUTHOR_FIRST, AUTO3_AUTHOR_LAST,
+                AUTO3_AUTHOR_BIRTH_YEAR, AUTO3_AUTHOR_BIRTH_MONTH, AUTO3_AUTHOR_BIRTH_DAY,
+                AUTO3_AUTHOR_DEATH_YEAR, AUTO3_AUTHOR_DEATH_MONTH, AUTO3_AUTHOR_DEATH_DAY);
+        auto4 = createAutobiography(AUTO4_TITLE, AUTO4_YEAR, AUTO4_AUTHOR_FIRST, AUTO4_AUTHOR_LAST,
+                AUTO4_AUTHOR_BIRTH_YEAR, AUTO4_AUTHOR_BIRTH_MONTH, AUTO4_AUTHOR_BIRTH_DAY,
+                AUTO4_AUTHOR_DEATH_YEAR, AUTO4_AUTHOR_DEATH_MONTH, AUTO4_AUTHOR_DEATH_DAY);
+        auto5 = createAutobiography(AUTO5_TITLE, AUTO5_YEAR, AUTO5_AUTHOR_FIRST, AUTO5_AUTHOR_LAST,
+                AUTO5_AUTHOR_BIRTH_YEAR, AUTO5_AUTHOR_BIRTH_MONTH, AUTO5_AUTHOR_BIRTH_DAY,
+                AUTO5_AUTHOR_DEATH_YEAR, AUTO5_AUTHOR_DEATH_MONTH, AUTO5_AUTHOR_DEATH_DAY);
 
         // Display all books
         System.out.println("=== BOOKS ===");
@@ -241,126 +266,78 @@ public class Main
         book1.getAuthor().backward();
         auto1.getAuthor().backward();
 
-        // Demonstrate comparisons
+        // Demonstrate comparisons using compareTo and equals
         System.out.println("\n=== BOOK COMPARISONS (by publication year - older is larger) ===");
-        compareBooks(book1, book2);
-        compareBooks(book3, book5);
+        printBookComparison(book1, book2);
+        printBookComparison(book3, book5);
 
         System.out.println("\n=== AUTHOR COMPARISONS (by birth date - older is larger) ===");
-        compareAuthors(book1.getAuthor(), book2.getAuthor());
-        compareAuthors(book3.getAuthor(), book4.getAuthor());
+        printAuthorComparison(book1.getAuthor(), book2.getAuthor());
+        printAuthorComparison(book3.getAuthor(), book4.getAuthor());
 
         System.out.println("\n=== BIOGRAPHY EQUALITY (by subject) ===");
-        testBiographyEquality(bio1, bio2);
-        testBiographyEquality(bio3, bio4);
+        printBiographyEquality(bio1, bio2);
+        printBiographyEquality(bio3, bio4);
     }
 
     /**
-     * Creates the first book: 1984.
+     * Creates a Book with the specified details.
      *
-     * @return the book object
+     * @param title the book title
+     * @param yearPublished the year published
+     * @param authorFirst the author's first name
+     * @param authorLast the author's last name
+     * @param birthYear the author's birth year
+     * @param birthMonth the author's birth month
+     * @param birthDay the author's birth day
+     * @param deathYear the author's death year
+     * @param deathMonth the author's death month
+     * @param deathDay the author's death day
+     * @param genre the author's genre
+     * @return the created Book
      */
-    private static Book createBook1()
+    private static Book createBook(final String title,
+                                   final int yearPublished,
+                                   final String authorFirst,
+                                   final String authorLast,
+                                   final int birthYear,
+                                   final int birthMonth,
+                                   final int birthDay,
+                                   final int deathYear,
+                                   final int deathMonth,
+                                   final int deathDay,
+                                   final String genre)
     {
         final Name authorName;
         final Date birthDate;
         final Date deathDate;
         final Author author;
 
-        authorName = new Name(BOOK1_AUTHOR_FIRST, BOOK1_AUTHOR_LAST);
-        birthDate = new Date(BOOK1_AUTHOR_BIRTH_YEAR, BOOK1_AUTHOR_BIRTH_MONTH, BOOK1_AUTHOR_BIRTH_DAY);
-        deathDate = new Date(BOOK1_AUTHOR_DEATH_YEAR, BOOK1_AUTHOR_DEATH_MONTH, BOOK1_AUTHOR_DEATH_DAY);
-        author = new Author(authorName, birthDate, deathDate, FICTION_GENRE);
+        authorName = new Name(authorFirst, authorLast);
+        birthDate = new Date(birthYear, birthMonth, birthDay);
+        deathDate = new Date(deathYear, deathMonth, deathDay);
+        author = new Author(authorName, birthDate, deathDate, genre);
 
-        return new Book(BOOK1_TITLE, BOOK1_YEAR, author);
+        return new Book(title, yearPublished, author);
     }
 
     /**
-     * Creates the second book: To Kill a Mockingbird.
+     * Creates a Biography with the specified details.
      *
-     * @return the book object
+     * @param title the biography title
+     * @param yearPublished the year published
+     * @param authorFirst the author's first name
+     * @param authorLast the author's last name
+     * @param subjectFirst the subject's first name
+     * @param subjectLast the subject's last name
+     * @return the created Biography
      */
-    private static Book createBook2()
-    {
-        final Name authorName;
-        final Date birthDate;
-        final Date deathDate;
-        final Author author;
-
-        authorName = new Name(BOOK2_AUTHOR_FIRST, BOOK2_AUTHOR_LAST);
-        birthDate = new Date(BOOK2_AUTHOR_BIRTH_YEAR, BOOK2_AUTHOR_BIRTH_MONTH, BOOK2_AUTHOR_BIRTH_DAY);
-        deathDate = new Date(BOOK2_AUTHOR_DEATH_YEAR, BOOK2_AUTHOR_DEATH_MONTH, BOOK2_AUTHOR_DEATH_DAY);
-        author = new Author(authorName, birthDate, deathDate, FICTION_GENRE);
-
-        return new Book(BOOK2_TITLE, BOOK2_YEAR, author);
-    }
-
-    /**
-     * Creates the third book: Pride and Prejudice.
-     *
-     * @return the book object
-     */
-    private static Book createBook3()
-    {
-        final Name authorName;
-        final Date birthDate;
-        final Date deathDate;
-        final Author author;
-
-        authorName = new Name(BOOK3_AUTHOR_FIRST, BOOK3_AUTHOR_LAST);
-        birthDate = new Date(BOOK3_AUTHOR_BIRTH_YEAR, BOOK3_AUTHOR_BIRTH_MONTH, BOOK3_AUTHOR_BIRTH_DAY);
-        deathDate = new Date(BOOK3_AUTHOR_DEATH_YEAR, BOOK3_AUTHOR_DEATH_MONTH, BOOK3_AUTHOR_DEATH_DAY);
-        author = new Author(authorName, birthDate, deathDate, FICTION_GENRE);
-
-        return new Book(BOOK3_TITLE, BOOK3_YEAR, author);
-    }
-
-    /**
-     * Creates the fourth book: The Great Gatsby.
-     *
-     * @return the book object
-     */
-    private static Book createBook4()
-    {
-        final Name authorName;
-        final Date birthDate;
-        final Date deathDate;
-        final Author author;
-
-        authorName = new Name(BOOK4_AUTHOR_FIRST, BOOK4_AUTHOR_LAST);
-        birthDate = new Date(BOOK4_AUTHOR_BIRTH_YEAR, BOOK4_AUTHOR_BIRTH_MONTH, BOOK4_AUTHOR_BIRTH_DAY);
-        deathDate = new Date(BOOK4_AUTHOR_DEATH_YEAR, BOOK4_AUTHOR_DEATH_MONTH, BOOK4_AUTHOR_DEATH_DAY);
-        author = new Author(authorName, birthDate, deathDate, FICTION_GENRE);
-
-        return new Book(BOOK4_TITLE, BOOK4_YEAR, author);
-    }
-
-    /**
-     * Creates the fifth book: Moby-Dick.
-     *
-     * @return the book object
-     */
-    private static Book createBook5()
-    {
-        final Name authorName;
-        final Date birthDate;
-        final Date deathDate;
-        final Author author;
-
-        authorName = new Name(BOOK5_AUTHOR_FIRST, BOOK5_AUTHOR_LAST);
-        birthDate = new Date(BOOK5_AUTHOR_BIRTH_YEAR, BOOK5_AUTHOR_BIRTH_MONTH, BOOK5_AUTHOR_BIRTH_DAY);
-        deathDate = new Date(BOOK5_AUTHOR_DEATH_YEAR, BOOK5_AUTHOR_DEATH_MONTH, BOOK5_AUTHOR_DEATH_DAY);
-        author = new Author(authorName, birthDate, deathDate, FICTION_GENRE);
-
-        return new Book(BOOK5_TITLE, BOOK5_YEAR, author);
-    }
-
-    /**
-     * Creates the first biography: The Power Broker.
-     *
-     * @return the biography object
-     */
-    private static Biography createBio1()
+    private static Biography createBiography(final String title,
+                                             final int yearPublished,
+                                             final String authorFirst,
+                                             final String authorLast,
+                                             final String subjectFirst,
+                                             final String subjectLast)
     {
         final Name authorName;
         final Date authorBirthDate;
@@ -369,236 +346,71 @@ public class Main
         final Date subjectBirthDate;
         final Person subject;
 
-        authorName = new Name(BIO1_AUTHOR_FIRST, BIO1_AUTHOR_LAST);
+        authorName = new Name(authorFirst, authorLast);
         authorBirthDate = new Date(BIRTH_YEAR, BIRTH_MONTH, BIRTH_DAY);
         author = new Author(authorName, authorBirthDate, null, BIOGRAPHY_GENRE);
 
-        subjectName = new Name(BIO1_SUBJECT_FIRST, BIO1_SUBJECT_LAST);
+        subjectName = new Name(subjectFirst, subjectLast);
         subjectBirthDate = new Date(BIRTH_YEAR, BIRTH_MONTH, BIRTH_DAY);
         subject = new Person(subjectName, subjectBirthDate, null);
 
-        return new Biography(BIO1_TITLE, BIO1_YEAR, author, subject);
+        return new Biography(title, yearPublished, author, subject);
     }
 
     /**
-     * Creates the second biography: Steve Jobs.
+     * Creates an Autobiography with the specified details.
      *
-     * @return the biography object
+     * @param title the autobiography title
+     * @param yearPublished the year published
+     * @param authorFirst the author's first name
+     * @param authorLast the author's last name
+     * @param birthYear the author's birth year
+     * @param birthMonth the author's birth month
+     * @param birthDay the author's birth day
+     * @param deathYear the author's death year
+     * @param deathMonth the author's death month
+     * @param deathDay the author's death day
+     * @return the created Autobiography
      */
-    private static Biography createBio2()
-    {
-        final Name authorName;
-        final Date authorBirthDate;
-        final Author author;
-        final Name subjectName;
-        final Date subjectBirthDate;
-        final Person subject;
-
-        authorName = new Name(BIO2_AUTHOR_FIRST, BIO2_AUTHOR_LAST);
-        authorBirthDate = new Date(BIRTH_YEAR, BIRTH_MONTH, BIRTH_DAY);
-        author = new Author(authorName, authorBirthDate, null, BIOGRAPHY_GENRE);
-
-        subjectName = new Name(BIO2_SUBJECT_FIRST, BIO2_SUBJECT_LAST);
-        subjectBirthDate = new Date(BIRTH_YEAR, BIRTH_MONTH, BIRTH_DAY);
-        subject = new Person(subjectName, subjectBirthDate, null);
-
-        return new Biography(BIO2_TITLE, BIO2_YEAR, author, subject);
-    }
-
-    /**
-     * Creates the third biography: Churchill: A Life.
-     *
-     * @return the biography object
-     */
-    private static Biography createBio3()
-    {
-        final Name authorName;
-        final Date authorBirthDate;
-        final Author author;
-        final Name subjectName;
-        final Date subjectBirthDate;
-        final Person subject;
-
-        authorName = new Name(BIO3_AUTHOR_FIRST, BIO3_AUTHOR_LAST);
-        authorBirthDate = new Date(BIRTH_YEAR, BIRTH_MONTH, BIRTH_DAY);
-        author = new Author(authorName, authorBirthDate, null, BIOGRAPHY_GENRE);
-
-        subjectName = new Name(BIO3_SUBJECT_FIRST, BIO3_SUBJECT_LAST);
-        subjectBirthDate = new Date(BIRTH_YEAR, BIRTH_MONTH, BIRTH_DAY);
-        subject = new Person(subjectName, subjectBirthDate, null);
-
-        return new Biography(BIO3_TITLE, BIO3_YEAR, author, subject);
-    }
-
-    /**
-     * Creates the fourth biography: Alexander Hamilton.
-     *
-     * @return the biography object
-     */
-    private static Biography createBio4()
-    {
-        final Name authorName;
-        final Date authorBirthDate;
-        final Author author;
-        final Name subjectName;
-        final Date subjectBirthDate;
-        final Person subject;
-
-        authorName = new Name(BIO4_AUTHOR_FIRST, BIO4_AUTHOR_LAST);
-        authorBirthDate = new Date(BIRTH_YEAR, BIRTH_MONTH, BIRTH_DAY);
-        author = new Author(authorName, authorBirthDate, null, BIOGRAPHY_GENRE);
-
-        subjectName = new Name(BIO4_SUBJECT_FIRST, BIO4_SUBJECT_LAST);
-        subjectBirthDate = new Date(BIRTH_YEAR, BIRTH_MONTH, BIRTH_DAY);
-        subject = new Person(subjectName, subjectBirthDate, null);
-
-        return new Biography(BIO4_TITLE, BIO4_YEAR, author, subject);
-    }
-
-    /**
-     * Creates the fifth biography: Einstein: His Life and Universe.
-     *
-     * @return the biography object
-     */
-    private static Biography createBio5()
-    {
-        final Name authorName;
-        final Date authorBirthDate;
-        final Author author;
-        final Name subjectName;
-        final Date subjectBirthDate;
-        final Person subject;
-
-        authorName = new Name(BIO2_AUTHOR_FIRST, BIO2_AUTHOR_LAST);
-        authorBirthDate = new Date(BIRTH_YEAR, BIRTH_MONTH, BIRTH_DAY);
-        author = new Author(authorName, authorBirthDate, null, BIOGRAPHY_GENRE);
-
-        subjectName = new Name(BIO5_SUBJECT_FIRST, BIO5_SUBJECT_LAST);
-        subjectBirthDate = new Date(BIRTH_YEAR, BIRTH_MONTH, BIRTH_DAY);
-        subject = new Person(subjectName, subjectBirthDate, null);
-
-        return new Biography(BIO5_TITLE, BIO5_YEAR, author, subject);
-    }
-
-    /**
-     * Creates the first autobiography: The Diary of a Young Girl.
-     *
-     * @return the autobiography object
-     */
-    private static Autobiography createAuto1()
+    private static Autobiography createAutobiography(final String title,
+                                                     final int yearPublished,
+                                                     final String authorFirst,
+                                                     final String authorLast,
+                                                     final int birthYear,
+                                                     final int birthMonth,
+                                                     final int birthDay,
+                                                     final int deathYear,
+                                                     final int deathMonth,
+                                                     final int deathDay)
     {
         final Name authorName;
         final Date birthDate;
         final Date deathDate;
         final Author author;
 
-        authorName = new Name(AUTO1_AUTHOR_FIRST, AUTO1_AUTHOR_LAST);
-        birthDate = new Date(AUTO1_AUTHOR_BIRTH_YEAR, AUTO1_AUTHOR_BIRTH_MONTH, AUTO1_AUTHOR_BIRTH_DAY);
-        deathDate = new Date(AUTO1_AUTHOR_DEATH_YEAR, AUTO1_AUTHOR_DEATH_MONTH, AUTO1_AUTHOR_DEATH_DAY);
+        authorName = new Name(authorFirst, authorLast);
+        birthDate = new Date(birthYear, birthMonth, birthDay);
+        deathDate = new Date(deathYear, deathMonth, deathDay);
         author = new Author(authorName, birthDate, deathDate, BIOGRAPHY_GENRE);
 
-        return new Autobiography(AUTO1_TITLE, AUTO1_YEAR, author);
+        return new Autobiography(title, yearPublished, author);
     }
 
     /**
-     * Creates the second autobiography: Long Walk to Freedom.
-     *
-     * @return the autobiography object
-     */
-    private static Autobiography createAuto2()
-    {
-        final Name authorName;
-        final Date birthDate;
-        final Date deathDate;
-        final Author author;
-
-        authorName = new Name(AUTO2_AUTHOR_FIRST, AUTO2_AUTHOR_LAST);
-        birthDate = new Date(AUTO2_AUTHOR_BIRTH_YEAR, AUTO2_AUTHOR_BIRTH_MONTH, AUTO2_AUTHOR_BIRTH_DAY);
-        deathDate = new Date(AUTO2_AUTHOR_DEATH_YEAR, AUTO2_AUTHOR_DEATH_MONTH, AUTO2_AUTHOR_DEATH_DAY);
-        author = new Author(authorName, birthDate, deathDate, BIOGRAPHY_GENRE);
-
-        return new Autobiography(AUTO2_TITLE, AUTO2_YEAR, author);
-    }
-
-    /**
-     * Creates the third autobiography: The Story of My Experiments with Truth.
-     *
-     * @return the autobiography object
-     */
-    private static Autobiography createAuto3()
-    {
-        final Name authorName;
-        final Date birthDate;
-        final Date deathDate;
-        final Author author;
-
-        authorName = new Name(AUTO3_AUTHOR_FIRST, AUTO3_AUTHOR_LAST);
-        birthDate = new Date(AUTO3_AUTHOR_BIRTH_YEAR, AUTO3_AUTHOR_BIRTH_MONTH, AUTO3_AUTHOR_BIRTH_DAY);
-        deathDate = new Date(AUTO3_AUTHOR_DEATH_YEAR, AUTO3_AUTHOR_DEATH_MONTH, AUTO3_AUTHOR_DEATH_DAY);
-        author = new Author(authorName, birthDate, deathDate, BIOGRAPHY_GENRE);
-
-        return new Autobiography(AUTO3_TITLE, AUTO3_YEAR, author);
-    }
-
-    /**
-     * Creates the fourth autobiography: I Know Why the Caged Bird Sings.
-     *
-     * @return the autobiography object
-     */
-    private static Autobiography createAuto4()
-    {
-        final Name authorName;
-        final Date birthDate;
-        final Date deathDate;
-        final Author author;
-
-        authorName = new Name(AUTO4_AUTHOR_FIRST, AUTO4_AUTHOR_LAST);
-        birthDate = new Date(AUTO4_AUTHOR_BIRTH_YEAR, AUTO4_AUTHOR_BIRTH_MONTH, AUTO4_AUTHOR_BIRTH_DAY);
-        deathDate = new Date(AUTO4_AUTHOR_DEATH_YEAR, AUTO4_AUTHOR_DEATH_MONTH, AUTO4_AUTHOR_DEATH_DAY);
-        author = new Author(authorName, birthDate, deathDate, BIOGRAPHY_GENRE);
-
-        return new Autobiography(AUTO4_TITLE, AUTO4_YEAR, author);
-    }
-
-    /**
-     * Creates the fifth autobiography: Autobiography of Malcolm X.
-     *
-     * @return the autobiography object
-     */
-    private static Autobiography createAuto5()
-    {
-        final Name authorName;
-        final Date birthDate;
-        final Date deathDate;
-        final Author author;
-
-        authorName = new Name(AUTO5_AUTHOR_FIRST, AUTO5_AUTHOR_LAST);
-        birthDate = new Date(AUTO5_AUTHOR_BIRTH_YEAR, AUTO5_AUTHOR_BIRTH_MONTH, AUTO5_AUTHOR_BIRTH_DAY);
-        deathDate = new Date(AUTO5_AUTHOR_DEATH_YEAR, AUTO5_AUTHOR_DEATH_MONTH, AUTO5_AUTHOR_DEATH_DAY);
-        author = new Author(authorName, birthDate, deathDate, BIOGRAPHY_GENRE);
-
-        return new Autobiography(AUTO5_TITLE, AUTO5_YEAR, author);
-    }
-
-    /**
-     * Compares two books by publication year and prints the result.
+     * Prints the comparison result between two books using compareTo.
      *
      * @param book1 the first book
      * @param book2 the second book
      */
-    private static void compareBooks(final Book book1,
-                                     final Book book2)
+    private static void printBookComparison(final Book book1,
+                                            final Book book2)
     {
-        final int comparison;
-
-        comparison = book1.compareTo(book2);
-
-        if (comparison > 0)
+        if (book1.compareTo(book2) > 0)
         {
             System.out.println(book1.getTitle() + " (" + book1.getYearPublished() +
                     ") is older than " + book2.getTitle() + " (" + book2.getYearPublished() + ").");
         }
-        else if (comparison < 0)
+        else if (book1.compareTo(book2) < 0)
         {
             System.out.println(book1.getTitle() + " (" + book1.getYearPublished() +
                     ") is newer than " + book2.getTitle() + " (" + book2.getYearPublished() + ").");
@@ -611,24 +423,20 @@ public class Main
     }
 
     /**
-     * Compares two authors by birth date and prints the result.
+     * Prints the comparison result between two authors using compareTo.
      *
      * @param author1 the first author
      * @param author2 the second author
      */
-    private static void compareAuthors(final Author author1,
-                                       final Author author2)
+    private static void printAuthorComparison(final Author author1,
+                                              final Author author2)
     {
-        final int comparison;
-
-        comparison = author1.compareTo(author2);
-
-        if (comparison > 0)
+        if (author1.compareTo(author2) > 0)
         {
             System.out.println(author1.getName().getFullName() +
                     " is older than " + author2.getName().getFullName() + ".");
         }
-        else if (comparison < 0)
+        else if (author1.compareTo(author2) < 0)
         {
             System.out.println(author1.getName().getFullName() +
                     " is younger than " + author2.getName().getFullName() + ".");
@@ -641,13 +449,13 @@ public class Main
     }
 
     /**
-     * Tests if two biographies are equal (by subject) and prints the result.
+     * Prints the equality result between two biographies using equals.
      *
      * @param bio1 the first biography
      * @param bio2 the second biography
      */
-    private static void testBiographyEquality(final Biography bio1,
-                                              final Biography bio2)
+    private static void printBiographyEquality(final Biography bio1,
+                                               final Biography bio2)
     {
         if (bio1.equals(bio2))
         {
